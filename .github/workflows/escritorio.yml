@@ -1,0 +1,52 @@
+name: Programa de Windows
+
+# Builds the installer on Windows, tries the program there against simulated stores, then installs it and
+# starts the installed copy. The installer is the run's artifact.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["desktop/**", ".github/workflows/escritorio.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm --prefix ../wxt-dev-wxt ci
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Simulated stores
+        env:
+          JX_SHOTS: ${{ runner.temp }}
+        run: npx electron test/simulated.mjs | Out-Host; if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Install and start
+        run: |
+          Start-Process out/JX-Collector-Instalador.exe -ArgumentList "/S" -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter "JX Collector.exe" | Select-Object -First 1
+          if (-not $exe) { throw "The program was not installed" }
+          Get-ChildItem "$env:APPDATA/Microsoft/Windows/Start Menu/Programs" -Recurse -Filter "JX Collector.lnk" | Select-Object -ExpandProperty FullName
+          Start-Process $exe.FullName
+          Start-Sleep 15
+          $running = Get-Process "JX Collector" -ErrorAction SilentlyContinue
+          if (-not $running) { throw "The installed program did not stay open" }
+          "Window: $($running.MainWindowTitle -join '')"
+          Get-Content "$env:APPDATA/jx-collector/version.txt", "$env:APPDATA/jx-collector/alarms.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: |
+            desktop/out/JX-Collector-Instalador.exe
+            ${{ runner.temp }}/*.png
+          compression-level: 0

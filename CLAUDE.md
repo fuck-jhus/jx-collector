@@ -26,7 +26,9 @@ A personal fork of [Free Game Claimer](https://github.com/spin311/epic-free-game
 - **Deals** (`utils/dealsApi.ts`, `utils/deals.ts`, `components/DealsPanel.tsx`): IsThereAnyDeal prices for Guatemala,
   checked every 6 hours by their own alarm; the user's API key stays in `storage.local`. New texts here are Spanish only.
 - `notifications` and `api.isthereanydeal.com` are required permissions, and notices are on from install.
-- No uninstall address, and problem reports go to this repository. Only `checks.yml` is left of the workflows.
+- No uninstall address, and problem reports go to this repository. Only `checks.yml` is left of the original's workflows.
+- **Windows program** (`desktop/`, Electron): runs the built extension unchanged; see `desktop/README.md`. A browser API the
+  extension starts using must also go in `desktop/src/shim.js`. `escritorio.yml` builds and tries its installer.
 - Keep new code in its own files, so the original's changes merge cleanly (`git fetch upstream`).
 
 ## Where the code lives
