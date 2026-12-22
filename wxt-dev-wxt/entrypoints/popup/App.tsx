@@ -6,6 +6,7 @@ import GamesList from "@/entrypoints/components/GamesList.tsx";
 import {ActiveTabs} from "@/entrypoints/enums/activeTabs.ts";
 import Settings from "@/entrypoints/components/Settings.tsx";
 import ClaimedList from "@/entrypoints/components/ClaimedList.tsx";
+import DealsPanel from "@/entrypoints/components/DealsPanel.tsx";
 import Footer from "@/entrypoints/components/Footer.tsx";
 import PopupHeader from "@/entrypoints/components/PopupHeader.tsx";
 import ReviewPrompt from "@/entrypoints/components/ReviewPrompt.tsx";
@@ -64,6 +65,10 @@ function App() {
                     {t("freeGamesTab")}
                     {tabNewCount > 0 && <span className="tab-count">{tabNewCount}</span>}
                 </button>
+                <button type="button" onClick={() => setActiveTab(ActiveTabs.DEALS)}
+                        className={activeTab === ActiveTabs.DEALS ? 'active' : ''}
+                        aria-current={activeTab === ActiveTabs.DEALS ? 'page' : undefined}>Ofertas
+                </button>
                 <button type="button" onClick={() => setActiveTab(ActiveTabs.CLAIMED)}
                         className={activeTab === ActiveTabs.CLAIMED ? 'active' : ''}
                         aria-current={activeTab === ActiveTabs.CLAIMED ? 'page' : undefined}>{t("claimedTab")}
@@ -71,6 +76,7 @@ function App() {
             </nav>
             {activeTab === ActiveTabs.MAIN && <Settings newGamesCount={newGames.count}/>}
             {activeTab === ActiveTabs.FREE_GAMES && <GamesList freeGames={freeGames} newGames={newGames}/>}
+            {activeTab === ActiveTabs.DEALS && <DealsPanel/>}
             {activeTab === ActiveTabs.CLAIMED && <ClaimedList/>}
             <Footer/>
         </div>

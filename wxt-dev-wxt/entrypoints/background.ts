@@ -1,3 +1,5 @@
+import { registerDeals } from "@/entrypoints/utils/deals.ts";
+import { isNotifyOnly, STORE_MODES_KEY } from "@/entrypoints/utils/storeModes.ts";
 import {MessageRequest} from "@/entrypoints/types/messageRequest.ts";
 import {getStorageItem, getStorageItems, setStorageItem} from "@/entrypoints/hooks/useStorage.ts";
 import {updateStorageItem} from "@/entrypoints/utils/storageQueue.ts";
@@ -188,7 +190,7 @@ import {
 import {markWhatsNewSeen} from "@/entrypoints/utils/whatsNew.ts";
 import {WELCOME_PENDING_KEY, WELCOME_URL} from "@/entrypoints/utils/welcome.ts";
 import {withSiteLanguage} from "@/entrypoints/utils/siteLanguage.ts";
-import {INSTALLED_ON_KEY, setUninstallPage} from "@/entrypoints/utils/uninstallPage.ts";
+import {INSTALLED_ON_KEY} from "@/entrypoints/utils/uninstallPage.ts";
 import {todayUtc} from "@/entrypoints/utils/lifecycleUrls.ts";
 import {
   CLAIM_TAB_SPACING_MS,
@@ -268,6 +270,7 @@ export const background = {
   async main() {
     // First, so nothing below can fail unseen.
     this.watchErrors();
+    registerDeals();
 
     browser.runtime.onStartup.addListener(() => this.handleStartup());
 
@@ -565,7 +568,8 @@ export const background = {
     this.listOnlyThisRun = isListOnly(listOnly);
     // Asked before each store: switched on during the run (Epic's claims can
     // take minutes), list-only mode stops the claims still to come.
-    const shouldClaim = async () => !this.listOnlyThisRun && !(await this.readListOnly());
+    const shouldClaim = async (platform: Platforms) =>
+        !this.listOnlyThisRun && !(await this.readListOnly()) && !(await this.readNotifyOnly(platform));
     // A flag left on while its hosts aren't granted (revoked, or set before an
     // update) counts as off.
     const granted = await this.readGrantedAccess();
@@ -580,13 +584,13 @@ export const background = {
     await contentScriptSync;
     // No fallback tab for Epic: its store page lacks the selectors a scrape needs,
     // and the API rarely fails for long. Extras are listed whenever Epic is on.
-    await this.runStoreCheck(Platforms.Epic, claimEpic, async () => this.getEpicGamesList(claimEpic && await shouldClaim(), force, claimEpic));
-    await this.runStoreCheck(Platforms.Steam, claimSteam, async () => this.getSteamGamesList(claimSteam && await shouldClaim(), force), STEAM_GAMES_URL);
+    await this.runStoreCheck(Platforms.Epic, claimEpic, async () => this.getEpicGamesList(claimEpic && await shouldClaim(Platforms.Epic), force, claimEpic));
+    await this.runStoreCheck(Platforms.Steam, claimSteam, async () => this.getSteamGamesList(claimSteam && await shouldClaim(Platforms.Steam), force), STEAM_GAMES_URL);
     // Skipped entirely when off: unlike the other stores' public APIs, GOG's
     // needs the user's session and can fail (signed out, transport errors).
     if (claimGog) {
       try {
-        await this.checkGog(force, await shouldClaim());
+        await this.checkGog(force, await shouldClaim(Platforms.GOG));
       } catch (e) {
         console.error("checkGog failed:", e);
         await logError("checkGog", e);
@@ -594,7 +598,7 @@ export const background = {
     }
     // The wheel and the freebie claim are independent: their order is only a preference.
     try {
-      await this.checkIndieGalaWheel(spinWheel && await shouldClaim());
+      await this.checkIndieGalaWheel(spinWheel && await shouldClaim(Platforms.IndieGala));
     } catch (e) {
       console.error("checkIndieGalaWheel failed:", e);
       await logError("checkIndieGalaWheel", e);
@@ -603,11 +607,11 @@ export const background = {
     // blocks the cross-origin fetch, which would just fail every run.
     if (canReachIndieGala) {
       await this.runStoreCheck(
-          Platforms.IndieGala, claimIndieGala, async () => this.getIndieGalaGamesList(claimIndieGala && await shouldClaim(), force), INDIEGALA_FREEBIES_URL
+          Platforms.IndieGala, claimIndieGala, async () => this.getIndieGalaGamesList(claimIndieGala && await shouldClaim(Platforms.IndieGala), force), INDIEGALA_FREEBIES_URL
       );
     }
     try {
-      await this.checkPrimeGaming(claimPrimeGaming, force, await shouldClaim());
+      await this.checkPrimeGaming(claimPrimeGaming, force, await shouldClaim(Platforms.PrimeGaming));
     } catch (e) {
       if (claimPrimeGaming) await this.recordStoreFailure(Platforms.PrimeGaming, e);
       else console.error("checkPrimeGaming failed:", e);
@@ -689,19 +693,21 @@ export const background = {
     const enabled = enabledStores(await getStorageItems([...PLATFORM_FLAG_KEYS]), granted);
     const stored = await getStorageItems([
       ...enabled.flatMap((platform) => [healthKey(platform, "check"), healthKey(platform, "claim"), LOGIN_STATE_KEYS[platform]]),
-      "counter", BADGE_SEEN_COUNTER_KEY, LIST_ONLY_KEY, PRIME_REGIONAL_HOST_KEY,
+      "counter", BADGE_SEEN_COUNTER_KEY, LIST_ONLY_KEY, STORE_MODES_KEY, PRIME_REGIONAL_HOST_KEY,
     ]);
     const needsYou = enabled.some((platform) => storeNeedsYou(
         stored[healthKey(platform, "check")] ?? null,
         stored[healthKey(platform, "claim")] ?? null,
         stored[LOGIN_STATE_KEYS[platform]] ?? null,
     )) || (enabled.includes(Platforms.PrimeGaming) && lacksRegionalAccess(stored[PRIME_REGIONAL_HOST_KEY], granted));
-    const listOnly = isListOnly(stored[LIST_ONLY_KEY]);
+    const isEveryStoreListed = isListOnly(stored[LIST_ONLY_KEY]);
+    const listedOnly = enabled.filter((platform) => isEveryStoreListed || isNotifyOnly(stored[STORE_MODES_KEY], platform));
+    const listOnly = isEveryStoreListed || listedOnly.length > 0;
     return {
       needsYou,
       claimedSinceSeen: claimedSince(stored.counter, stored[BADGE_SEEN_COUNTER_KEY]),
       listOnly,
-      waitingCount: listOnly ? await this.countWaitingGames(enabled) : 0,
+      waitingCount: listOnly ? await this.countWaitingGames(listedOnly) : 0,
     };
   },
 
@@ -792,6 +798,13 @@ export const background = {
       shouldContinue: () => Promise<boolean> = async () => true,
       { pickedByUser = false, beforeOpen }: { pickedByUser?: boolean; beforeOpen?: (game: FreeGame) => Promise<void> } = {}
   ) {
+    // The last gate before a claim tab, whichever path asked for one.
+    const modes = await getStorageItem(STORE_MODES_KEY);
+    const allowed = games.filter((game) => !isNotifyOnly(modes, game.platform));
+    if (allowed.length < games.length) {
+      await logActivity(`${games.length - allowed.length} not claimed: their store only notifies`);
+      games = allowed;
+    }
     if (games.length === 0) return;
     // A card's pick taken before the run may still have its tab open: two checkouts never run at once.
     if (!pickedByUser) await this.pickQueue;
@@ -803,14 +816,15 @@ export const background = {
     // A game the user picked is claimed in list-only mode; a run's claims stop
     // once it is on.
     const listOnlyStop = async (): Promise<ClaimStop | null> => (!pickedByUser && await this.readListOnly() ? "list only" : null);
-    const stopBeforeNext = async () => (await listOnlyStop()) ?? ((await shouldContinue()) ? null : "signed out");
+    const stopBeforeNext = async (next: FreeGame) => (await listOnlyStop())
+        ?? (await this.readNotifyOnly(next.platform) ? "list only" as const : null) ?? ((await shouldContinue()) ? null : "signed out");
     let startedCheckout = false;
     try {
       for (let i = 0; i < uniqueByLink.length; i++) {
         const game = uniqueByLink[i];
         const stop = i === 0
             ? await listOnlyStop()
-            : await this.readyForNextClaim(uniqueByLink[i - 1], game, stopBeforeNext, startedCheckout);
+            : await this.readyForNextClaim(uniqueByLink[i - 1], game, () => stopBeforeNext(game), startedCheckout);
         if (stop) {
           await logActivity(`${game.platform}: ${CLAIM_STOP_NOTES[stop]}; ${uniqueByLink.length - i} not opened`);
           break;
@@ -1108,7 +1122,9 @@ export const background = {
         await logActivity(`list only: ${count} ${count === 1 ? "game a store page listed was" : "games a store page listed were"} not claimed`);
         return;
       }
-      const games: FreeGame[] = await this.filterAccessibleGames(listed.filter((game) => game.platform !== Platforms.Steam));
+      const modes = await getStorageItem(STORE_MODES_KEY);
+      const games: FreeGame[] = (await this.filterAccessibleGames(listed.filter((game) => game.platform !== Platforms.Steam)))
+          .filter((game) => !isNotifyOnly(modes, game.platform));
       // IndieGala's fallback listing tab sends every listed freebie: the same
       // records decide which still need a claim.
       const freebies = games.filter((game) => game.platform === Platforms.IndieGala);
@@ -1327,7 +1343,6 @@ export const background = {
   async handleStartup() {
     void logActivity("browser started");
     // Firefox forgets the uninstall address when it restarts. Never rejects.
-    await setUninstallPage();
     return this.checkIfActiveAndDue();
   },
 
@@ -1352,7 +1367,6 @@ export const background = {
           .catch((e: unknown) => logError("resetEpicUnavailable", e));
       }
       await startClaimHistory().catch((e: unknown) => logError("startClaimHistory", e));
-      await setUninstallPage();
     } else if (r.reason === "install") {
       // Before the listing, which can run for minutes with the popup opened
       // meanwhile. A failed write only shows the card once; it can't stop the setup.
@@ -1360,6 +1374,8 @@ export const background = {
         console.error("Could not mark What's new as seen:", e);
         void logError("markWhatsNewSeen", e);
       });
+      // Most stores only notify by default, so the notices start on.
+      await setStorageItem(NOTIFY_NEW_GAMES_KEY, true).catch((e: unknown) => logError("turnOnNotices", e));
       const firstClaimAt = firstClaimTime(new Date());
       await setStorageItem(FIRST_CLAIM_AT_KEY, firstClaimAt);
       await setStorageItem(WELCOME_PENDING_KEY, true);
@@ -1372,7 +1388,6 @@ export const background = {
       } catch (e) {
         await logError("saveInstalledOn", e);
       }
-      await setUninstallPage();
       try {
         await browser.tabs.create({ url: withSiteLanguage(WELCOME_URL), active: true });
       } catch (e) {
@@ -1504,9 +1519,13 @@ export const background = {
     const { epicCheck, [LIST_ONLY_KEY]: listOnly } = await getStorageItems(["epicCheck", LIST_ONLY_KEY]);
     if (!resolvePlatformToggles({ epicCheck }).claimEpic) return;
     await this.getFreeGamesList(true, async () => {
-      this.listOnlyThisRun = isListOnly(listOnly);
+      this.listOnlyThisRun = isListOnly(listOnly) || await this.readNotifyOnly(Platforms.Epic);
       await this.runStoreCheck(Platforms.Epic, true, () => this.getEpicGamesList(!this.listOnlyThisRun, true, true));
     }, "Try again");
+  },
+
+  async readNotifyOnly(platform: Platforms): Promise<boolean> {
+    return isNotifyOnly(await getStorageItem(STORE_MODES_KEY), platform);
   },
 
   async readListOnly(): Promise<boolean> {
@@ -1541,6 +1560,10 @@ export const background = {
     const flags = await getStorageItems(["steamCheck", "epicCheck", "gogCheck", "indieGalaCheck"]);
     if (!pickablePlatforms(flags, await this.readGrantedAccess()).has(pick.platform)) {
       await logActivity(`${pick.platform}: a game picked in the popup was not claimed, the store is off or lacks site access`);
+      return;
+    }
+    if (await this.readNotifyOnly(pick.platform)) {
+      await logActivity(`${pick.platform}: a game picked in the popup was not claimed, its store only notifies`);
       return;
     }
     if (!(await this.recordListedClaim(pick.platform, game))) return;

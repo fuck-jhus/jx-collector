@@ -6,7 +6,7 @@ import {
 } from "@/entrypoints/utils/reviewPrompt.ts";
 import {t, tPlural} from "@/entrypoints/utils/i18n.ts";
 
-const ISSUES_URL = "https://github.com/spin311/epic-free-games-claim/issues/new";
+const ISSUES_URL = "https://github.com/fuck-jhus/jx-collector/issues/new";
 
 interface Props {
     claimedCount: number;

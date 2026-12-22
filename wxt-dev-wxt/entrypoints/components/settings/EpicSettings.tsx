@@ -1,3 +1,4 @@
+import StoreModeSelect from "@/entrypoints/components/StoreModeSelect.tsx";
 import Checkbox from "@/entrypoints/components/Checkbox.tsx";
 import LoginStatus from "@/entrypoints/components/LoginStatus.tsx";
 import HealthStatus from "@/entrypoints/components/HealthStatus.tsx";
@@ -29,6 +30,7 @@ function EpicSettings() {
         <div className="platform-group">
             <Checkbox isName name="Epic Games" checked={epicCheck} onChange={e => setEpicCheck(e.target.checked)}
                       trailing={epicCheck && <><HealthStatus platform={Platforms.Epic}/><LoginStatus state={epicLoggedIn} loginUrl={EPIC_LOGIN_URL} platform={Platforms.Epic}/></>}/>
+            {epicCheck && <StoreModeSelect platform={Platforms.Epic}/>}
             {epicCheck && (
                 <div className="sub-options">
                     <Checkbox name={t("epicSales")} id="epic-sales" checked={isSalesOn}

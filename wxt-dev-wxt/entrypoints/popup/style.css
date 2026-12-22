@@ -1255,3 +1255,31 @@ button.health-status:hover {
   color: var(--text);
   text-decoration: underline;
 }
+
+/* ---------- JX Collector: store modes and deals ---------- */
+
+.store-mode { margin-inline-start: 24px; }
+.store-mode p { margin: 4px 0 0; }
+
+input[type="number"],
+input[type="password"] {
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+}
+
+input[type="number"] { width: 72px; }
+
+.deal-field { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.deal-search { display: flex; gap: 8px; }
+.deal-search input { flex: 1; }
+.deal-row { display: flex; align-items: center; gap: 8px; }
+.deal-row + .deal-row { padding-top: 8px; border-top: 1px solid var(--line); }
+.deal-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.deal-title p { margin: 2px 0 0; }
+.deal-meta { margin: 0; color: var(--muted); font-size: 12px; }
+.deal-hit { color: var(--brand); font-size: 12px; }
+.deal-steps { margin: 0; padding-inline-start: 20px; }

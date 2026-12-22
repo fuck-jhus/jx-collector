@@ -1,3 +1,4 @@
+import StoreModeSelect from "@/entrypoints/components/StoreModeSelect.tsx";
 import Checkbox from "@/entrypoints/components/Checkbox.tsx";
 import LoginStatus from "@/entrypoints/components/LoginStatus.tsx";
 import HealthStatus from "@/entrypoints/components/HealthStatus.tsx";
@@ -34,6 +35,7 @@ function IndieGalaSettings() {
         <div className="platform-group">
             <Checkbox isName name="IndieGala" checked={isIndieGalaOn} onChange={e => handleIndieGalaCheckChange(e.target.checked)}
                       trailing={isIndieGalaOn && <><HealthStatus platform={Platforms.IndieGala}/><LoginStatus state={indieGalaLoggedIn} loginUrl={INDIEGALA_LOGIN_URL} platform={Platforms.IndieGala}/></>}/>
+            {isIndieGalaOn && <StoreModeSelect platform={Platforms.IndieGala}/>}
             {isIndieGalaOn && (
                 <div className="sub-options">
                     <Checkbox name={t("indieGalaWheel")} id="indiegala-wheel" checked={isWheelOn}

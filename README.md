@@ -1,3 +1,18 @@
+# JX Collector
+
+Extensión personal que canjea juegos gratis y avisa ofertas. Es un fork de
+[Free Game Claimer](https://github.com/spin311/epic-free-games-claim), con licencia GPL-3.0.
+
+- **Modos por tienda:** Epic canjea sola; Steam, GOG, IndieGala y Prime Gaming solo avisan. Se cambia en Ajustes.
+- **Ofertas:** lista de juegos, descuento mínimo, precio máximo y mínimo histórico, con precios de IsThereAnyDeal.
+
+Para instalarla en Opera GX: `cd wxt-dev-wxt && npm ci && npm run build`, abre `opera://extensions`, activa el modo
+de desarrollador y carga la carpeta `wxt-dev-wxt/dist/chrome-mv3`.
+
+Lo que sigue es el README del proyecto original.
+
+---
+
 # Free Game Claimer
 
 ![Free Game Claimer claims free games from Epic Games, Steam, GOG, Prime Gaming and IndieGala](docs/readme/banner.png)

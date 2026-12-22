@@ -1,3 +1,4 @@
+import StoreModeSelect from "@/entrypoints/components/StoreModeSelect.tsx";
 import Checkbox from "@/entrypoints/components/Checkbox.tsx";
 import LoginStatus from "@/entrypoints/components/LoginStatus.tsx";
 import HealthStatus from "@/entrypoints/components/HealthStatus.tsx";
@@ -19,6 +20,7 @@ function GogSettings() {
         <div className="platform-group">
             <Checkbox isName name="GOG" checked={isGogOn} onChange={e => access.setWithAccess("gogCheck", e.target.checked, setGogCheck)}
                       trailing={isGogOn && <><HealthStatus platform={Platforms.GOG}/><LoginStatus state={gogLoggedIn} loginUrl={GOG_LOGIN_URL} platform={Platforms.GOG}/></>}/>
+            {isGogOn && <StoreModeSelect platform={Platforms.GOG}/>}
         </div>
     );
 }

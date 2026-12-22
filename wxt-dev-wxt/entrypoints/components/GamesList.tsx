@@ -1,3 +1,4 @@
+import { isNotifyOnly, STORE_MODES_KEY } from "@/entrypoints/utils/storeModes.ts";
 import {ReactNode} from "react";
 import GameCard from "@/entrypoints/components/GameCard.tsx";
 import {ManualClaimBtn} from "@/entrypoints/components/ManualClaimBtn.tsx";
@@ -35,11 +36,12 @@ function GamesList({freeGames, newGames}: GamesListProps) {
     const skipRules = useSkipRules();
     const canClaim = useCardClaims();
     const listOnly = isListOnly(useStorageValue<boolean>(LIST_ONLY_KEY));
+    const storeModes = useStorageValue<unknown>(STORE_MODES_KEY);
     // A card's Claim waits while a run is going: the background ignores it then.
     const isClaiming = useStorageValue<boolean>("isClaiming") === true;
 
     const renderCard = (game: FreeGame) => (
-        <GameCard key={cardKey(game)} game={game} isNew={newGames.isNew(game)} canOpen={canOpenFromCard(game, listOnly)}
+        <GameCard key={cardKey(game)} game={game} isNew={newGames.isNew(game)} canOpen={canOpenFromCard(game, listOnly || isNotifyOnly(storeModes, game.platform))}
                   canClaim={canClaim(game)} skipped={skipReason(game, skipRules)} isRunning={isClaiming}/>
     );
 

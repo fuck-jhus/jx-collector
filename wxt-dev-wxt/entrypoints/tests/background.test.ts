@@ -68,8 +68,6 @@ describe('handleInstall', () => {
 
     expect(claims).toBe(0);
     expect(await getStorageItem('lastOpened')).toBeNull();
-    // The version stub reaches setUninstallPage's success path, not its catch.
-    expect(fakeBrowser.runtime.setUninstallURL).toHaveBeenCalledWith(expect.stringContaining('&v=4.1.0&'));
   });
 
   it('waits 30 minutes from install', async () => {
@@ -126,83 +124,28 @@ describe('handleInstall', () => {
     expect(await getStorageItem('firstClaimAt')).not.toBeNull();
   });
 
-  describe('uninstall address', () => {
-    const uninstallUrl = (installed?: string) =>
-      'https://svitspindler.com/uninstall?extension=Free+Game+Claimer&v=4.1.0&browser=chrome&lang=en-US' +
-      (installed ? `&installed=${installed}` : '');
+  // The original project counts uninstalls at its own address; this copy must not add to them.
+  it('sets no uninstall address, on install, update or start', async () => {
+    const set = vi.mocked(fakeBrowser.runtime.setUninstallURL);
+    set.mockClear();
+    const runner = Object.create(background);
+    runner.listGamesAfterInstall = async () => {};
+    runner.checkIfActiveAndDue = async () => {};
 
-    beforeEach(() => {
-      // One spy per test: calls from the global stub must not count.
-      vi.mocked(fakeBrowser.runtime.setUninstallURL).mockClear();
-    });
+    await runner.handleInstall({ reason: 'install' });
+    await runner.handleInstall({ reason: 'update', previousVersion: '4.0.0' });
+    await runner.handleStartup();
 
-    it('is set on install with today as the install date, before the welcome tab opens', async () => {
-      vi.useFakeTimers();
-      vi.setSystemTime(new Date('2026-12-04T23:30:00Z'));
-      const order: string[] = [];
-      const set = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL' as never).mockImplementation((async () => { order.push('uninstall'); }) as never);
-      vi.spyOn(fakeBrowser.tabs, 'create').mockImplementation((async () => { order.push('tab'); return {}; }) as never);
-      const runner = Object.create(background);
-      runner.listGamesAfterInstall = async () => {};
+    expect(set).not.toHaveBeenCalled();
+  });
 
-      await runner.handleInstall({ reason: 'install' });
-      vi.useRealTimers();
+  it('turns the new-game notices on at install', async () => {
+    const runner = Object.create(background);
+    runner.listGamesAfterInstall = async () => {};
 
-      expect(set).toHaveBeenCalledExactlyOnceWith(uninstallUrl('2026-12-04'));
-      expect(order).toEqual(['uninstall', 'tab']);
-      expect(await getStorageItem('installedOn')).toBe('2026-12-04');
-    });
+    await runner.handleInstall({ reason: 'install' });
 
-    it('is set again on an update with the saved date, and opens no tab', async () => {
-      await setStorageItem('installedOn', '2026-11-20');
-      const set = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL' as never).mockResolvedValue(undefined as never);
-      const create = vi.spyOn(fakeBrowser.tabs, 'create').mockResolvedValue({} as never);
-      const runner = Object.create(background);
-
-      await runner.handleInstall({ reason: 'update', previousVersion: '4.0.0' });
-
-      expect(set).toHaveBeenCalledExactlyOnceWith(uninstallUrl('2026-11-20'));
-      expect(create).not.toHaveBeenCalled();
-    });
-
-    it('leaves installed out for a user who updated from before the date was saved', async () => {
-      const set = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL' as never).mockResolvedValue(undefined as never);
-      const runner = Object.create(background);
-
-      await runner.handleInstall({ reason: 'update', previousVersion: '3.6.0' });
-
-      expect(set).toHaveBeenCalledExactlyOnceWith(uninstallUrl());
-      expect(String(set.mock.calls[0][0])).not.toContain('undefined');
-    });
-
-    it('is set again when the browser starts', async () => {
-      await setStorageItem('installedOn', '2026-11-20');
-      const set = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL' as never).mockResolvedValue(undefined as never);
-      const create = vi.spyOn(fakeBrowser.tabs, 'create').mockResolvedValue({} as never);
-      const runner = Object.create(background);
-      runner.checkIfActiveAndDue = async () => {};
-
-      await runner.handleStartup();
-
-      expect(set).toHaveBeenCalledExactlyOnceWith(uninstallUrl('2026-11-20'));
-      expect(create).not.toHaveBeenCalled();
-    });
-
-    it('still lists, schedules and opens the tab when the browser refuses the address', async () => {
-      const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
-      vi.spyOn(fakeBrowser.runtime, 'setUninstallURL' as never).mockRejectedValue(new Error('not supported') as never);
-      const create = vi.spyOn(fakeBrowser.tabs, 'create').mockResolvedValue({} as never);
-      const runner = Object.create(background);
-      let listed = 0;
-      runner.listGamesAfterInstall = async () => { listed++; };
-
-      await expect(runner.handleInstall({ reason: 'install' })).resolves.toBeUndefined();
-
-      expect(listed).toBe(1);
-      expect(create).toHaveBeenCalledTimes(1);
-      expect(errors).toHaveBeenCalled();
-      errors.mockRestore();
-    });
+    expect(await getStorageItem('notifyNewGames')).toBe(true);
   });
 
   it('lists the games after install', async () => {
@@ -3762,17 +3705,15 @@ describe('getEpicGamesList claiming', () => {
       expect((await readActivityLog()).map((entry) => entry.text)).toContain('cleared 2 games held back by 4.3.0 and 4.3.1, to be tried again');
     });
 
-    it('still sets the uninstall address when the reset cannot be written, and logs the error', async () => {
+    it('finishes the update when the reset cannot be written, and logs the error', async () => {
       await setStorageItem('epicUnavailable', ['p/a-111111']);
       const runner = updateRunner();
-      const uninstall = vi.spyOn(fakeBrowser.runtime, 'setUninstallURL' as never).mockResolvedValue(undefined as never);
       const write = fakeBrowser.storage.local.set.bind(fakeBrowser.storage.local);
       vi.spyOn(fakeBrowser.storage.local, 'set').mockImplementation(async (items: Record<string, unknown>) =>
         'epicUnavailable' in items ? Promise.reject(new Error('quota')) : write(items));
 
       await expect(runner.handleInstall({ reason: 'update', previousVersion: '4.3.1' })).resolves.toBeUndefined();
 
-      expect(uninstall).toHaveBeenCalledTimes(1);
       expect((await readActivityLog()).map((entry) => entry.text)).toEqual([
         'updated from 4.3.1 to 4.1.0',
         expect.stringMatching(/^error in resetEpicUnavailable: Error: quota/),

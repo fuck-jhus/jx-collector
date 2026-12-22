@@ -110,7 +110,7 @@ describe('buildReportUrl', () => {
   it('opens the problem-report form with the diagnostics filled in', () => {
     const url = new URL(buildReportUrl('Extension: 3.7.0'));
 
-    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/spin311/epic-free-games-claim/issues/new');
+    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/fuck-jhus/jx-collector/issues/new');
     expect(url.searchParams.get('template')).toBe(REPORT_TEMPLATE);
     expect(url.searchParams.get('diagnostics')).toBe('Extension: 3.7.0');
     expect(url.searchParams.has('title')).toBe(false);
@@ -130,7 +130,7 @@ describe('pasteReportUrl', () => {
   it('opens the form with only the template, leaving Diagnostics empty', () => {
     const url = new URL(pasteReportUrl());
 
-    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/spin311/epic-free-games-claim/issues/new');
+    expect(`${url.origin}${url.pathname}`).toBe('https://github.com/fuck-jhus/jx-collector/issues/new');
     expect([...url.searchParams.entries()]).toEqual([['template', REPORT_TEMPLATE]]);
   });
 });

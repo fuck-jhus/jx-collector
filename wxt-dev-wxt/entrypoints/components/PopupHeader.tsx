@@ -30,7 +30,7 @@ function PopupHeader({isReady, showSponsor, onOpenClaimed}: PopupHeaderProps) {
         <header className="app-header">
             <img className="app-logo" src="/icon/48.png" alt=""/>
             <div className="app-title">
-                <h1>Free Game Claimer</h1>
+                <h1>JX Collector</h1>
                 <p>
                     {isReady && (
                         <button type="button" className="header-claimed" onClick={onOpenClaimed}>{claimedCountLabel(counter)}</button>

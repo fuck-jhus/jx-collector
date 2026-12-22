@@ -16,7 +16,7 @@ interface GeckoSettings {
 }
 
 const GECKO_SETTINGS: GeckoSettings = {
-  id: '{116f2aed-395e-42cd-8bf1-1b221519911d}',
+  id: 'jx-collector@jx-nexus',
   // declarativeNetRequestWithHostAccess (the Luna lookup's Origin rewrite)
   // needs Firefox 113.
   strict_min_version: '113.0',
@@ -48,16 +48,15 @@ export default defineConfig({
     // localeParity.test.ts checks every catalog, including the name's 45-character limit on
     // addons.mozilla.org.
     default_locale: 'en',
-    name: '__MSG_extName__',
-    description: '__MSG_extDescription__',
-    permissions: ['storage', "tabs", "scripting", "alarms", "declarativeNetRequestWithHostAccess"],
-    // Asked for when the user turns on NotifySwitch.
-    optional_permissions: ['notifications'],
+    name: 'JX Collector',
+    description: 'Canjea juegos gratis y avisa ofertas. Basado en Free Game Claimer (GPL-3.0).',
+    permissions: ['storage', "tabs", "scripting", "alarms", "declarativeNetRequestWithHostAccess", "notifications"],
     // Never add one: Chrome disables an extension on update until the user approves a new
     // install-time host. Every other host is optional, requested from the popup.
     host_permissions: [
       'https://store.steampowered.com/*',
-      "https://store-site-backend-static-ipv4.ak.epicgames.com/*"
+      "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
+      "https://api.isthereanydeal.com/*"
     ],
     browser_specific_settings: {
       gecko: GECKO_SETTINGS,

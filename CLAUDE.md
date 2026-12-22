@@ -15,6 +15,20 @@ the popup, the Free Games list, GOG's permission prompt and "Claim now" signed o
 store accounts were not tried on Android. Android stops Firefox in the background, so a scheduled claim runs
 when Firefox is open again. Test UI changes there too (narrow screen, no hover).
 
+## JX Collector (this fork)
+
+A personal fork of [Free Game Claimer](https://github.com/spin311/epic-free-games-claim) (GPL-3.0; base `00fe1b4`,
+4.3.3), used in Opera GX. Where the text below differs, this section wins:
+
+- **Store modes** (`utils/storeModes.ts`, storage `storeModes`): each store claims ("auto") or only lists ("notify").
+  Unset means notify everywhere but Epic: Steam's agreement (4.C) bans scripts and bots. `claimGames` is the last gate.
+  A notify store's card offers "Open", never "Claim". `tests/setup.ts` makes unset mean "auto" for the original suites.
+- **Deals** (`utils/dealsApi.ts`, `utils/deals.ts`, `components/DealsPanel.tsx`): IsThereAnyDeal prices for Guatemala,
+  checked every 6 hours by their own alarm; the user's API key stays in `storage.local`. New texts here are Spanish only.
+- `notifications` and `api.isthereanydeal.com` are required permissions, and notices are on from install.
+- No uninstall address, and problem reports go to this repository. Only `checks.yml` is left of the workflows.
+- Keep new code in its own files, so the original's changes merge cleanly (`git fetch upstream`).
+
 ## Where the code lives
 
 ⚠️ The actual project is in the **`wxt-dev-wxt/`** subdirectory, not the repo root.

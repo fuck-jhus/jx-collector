@@ -1,3 +1,4 @@
+import StoreModeSelect from "@/entrypoints/components/StoreModeSelect.tsx";
 import Checkbox from "@/entrypoints/components/Checkbox.tsx";
 import LoginStatus from "@/entrypoints/components/LoginStatus.tsx";
 import HealthStatus from "@/entrypoints/components/HealthStatus.tsx";
@@ -15,6 +16,7 @@ function SteamSettings() {
         <div className="platform-group">
             <Checkbox isName name="Steam" checked={steamCheck} onChange={e => setSteamCheck(e.target.checked)}
                       trailing={steamCheck && <><HealthStatus platform={Platforms.Steam}/><LoginStatus state={steamLoggedIn} loginUrl={STEAM_LOGIN_URL} platform={Platforms.Steam}/></>}/>
+            {steamCheck && <StoreModeSelect platform={Platforms.Steam}/>}
         </div>
     );
 }

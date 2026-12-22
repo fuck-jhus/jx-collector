@@ -1,3 +1,4 @@
+import { isNotifyOnly, STORE_MODES_KEY } from "@/entrypoints/utils/storeModes.ts";
 import { MouseEvent, PointerEvent, useRef } from "react";
 import { browser } from "wxt/browser";
 import { useStorageValue } from "@/entrypoints/hooks/useStorage.ts";
@@ -21,7 +22,8 @@ function HealthStatus({ platform }: HealthStatusProps) {
     // Live, so a run started anywhere (alarm, "Claim now") disables "Try again".
     const isClaiming = useStorageValue<boolean>("isClaiming") === true;
     // List-only mode has no "Try again": the game's card claims it again.
-    const listOnly = isListOnly(useStorageValue<boolean>(LIST_ONLY_KEY));
+    const isEveryStoreListed = isListOnly(useStorageValue<boolean>(LIST_ONLY_KEY));
+    const listOnly = isNotifyOnly(useStorageValue<unknown>(STORE_MODES_KEY), platform) || isEveryStoreListed;
     const dialogRef = useRef<HTMLDialogElement>(null);
     // Where the last press started: a text-selection drag that ends on the
     // backdrop must not close the dialog.

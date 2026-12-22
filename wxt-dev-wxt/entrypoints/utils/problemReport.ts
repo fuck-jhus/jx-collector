@@ -24,7 +24,7 @@ import {
 
 // The user submits the issue themselves. On Chrome the address fills the form's "diagnostics" and
 // "store" fields (.github/ISSUE_TEMPLATE/problem-report.yml); Firefox uses the clipboard.
-const NEW_ISSUE_URL = "https://github.com/spin311/epic-free-games-claim/issues/new";
+const NEW_ISSUE_URL = "https://github.com/fuck-jhus/jx-collector/issues/new";
 export const REPORT_TEMPLATE = "problem-report.yml";
 
 // English on purpose: these titles are for the maintainer to search and sort.

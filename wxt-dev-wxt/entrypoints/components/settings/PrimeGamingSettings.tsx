@@ -1,3 +1,4 @@
+import StoreModeSelect from "@/entrypoints/components/StoreModeSelect.tsx";
 import Checkbox from "@/entrypoints/components/Checkbox.tsx";
 import LoginStatus from "@/entrypoints/components/LoginStatus.tsx";
 import HealthStatus from "@/entrypoints/components/HealthStatus.tsx";
@@ -76,6 +77,7 @@ function PrimeGamingSettings() {
             <Checkbox isName name="Prime Gaming" checked={isPrimeOn} onChange={e => handlePrimeCheckChange(e.target.checked)}
                       trailing={isPrimeOn && <><HealthStatus platform={Platforms.PrimeGaming}/><LoginStatus state={primeGamingLoggedIn} loginUrl={primeLoginUrl} platform={Platforms.PrimeGaming}
                                                    accountWarning={primeWarning}/></>}/>
+            {isPrimeOn && <StoreModeSelect platform={Platforms.PrimeGaming}/>}
             {isPrimeOn && regionalHost && (
                 <p className="hint regional-access">
                     {regionalBefore}
