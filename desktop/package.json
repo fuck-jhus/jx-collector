@@ -1,7 +1,7 @@
 {
   "name": "jx-collector",
   "productName": "JX Collector",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Canjea juegos gratis y avisa ofertas desde la bandeja del sistema",
   "author": "JX NEXUS",
   "license": "GPL-3.0-only",

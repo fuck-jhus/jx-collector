@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, nativeImage, Notification, powerMonitor, session, shell, Tray } from "electron";
+import { app, BrowserWindow, ipcMain, Menu, nativeImage, nativeTheme, Notification, powerMonitor, session, shell, Tray } from "electron";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Alarms } from "./alarms.mjs";
@@ -114,8 +114,8 @@ function openStore(url, isShown) {
 
 function createMain() {
     mainWindow = new BrowserWindow({
-        width: 460, height: 760, minWidth: 380, minHeight: 480, show: false, title: "JX Collector",
-        icon: iconPath, autoHideMenuBar: true, backgroundColor: "#1f2023", webPreferences: ownPage(),
+        width: 980, height: 720, minWidth: 380, minHeight: 480, show: false, title: "JX Collector",
+        icon: iconPath, autoHideMenuBar: true, backgroundColor: nativeTheme.shouldUseDarkColors ? "#101216" : "#f4f5f7", webPreferences: ownPage(),
     });
     guardOwnPage(mainWindow.webContents);
     mainWindow.on("close", (event) => {

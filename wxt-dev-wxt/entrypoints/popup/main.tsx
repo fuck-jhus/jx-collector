@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.tsx';
 import './style.css';
+import './jx-theme.css';
 import { applyDocumentDirection, applyDocumentLanguage } from '@/entrypoints/utils/i18n.ts';
 import { isAndroid } from '@/entrypoints/utils/android.ts';
 

@@ -7,6 +7,7 @@ import {ActiveTabs} from "@/entrypoints/enums/activeTabs.ts";
 import Settings from "@/entrypoints/components/Settings.tsx";
 import ClaimedList from "@/entrypoints/components/ClaimedList.tsx";
 import DealsPanel from "@/entrypoints/components/DealsPanel.tsx";
+import NetworkGlobe from "@/entrypoints/components/NetworkGlobe.tsx";
 import Footer from "@/entrypoints/components/Footer.tsx";
 import PopupHeader from "@/entrypoints/components/PopupHeader.tsx";
 import ReviewPrompt from "@/entrypoints/components/ReviewPrompt.tsx";
@@ -44,41 +45,46 @@ function App() {
 
     return (
         <div className="App">
-            {/* One card at a time: no Donate button while a card shows or before the
-                choice is read. Above the tabs, so a card shows on either tab. */}
-            <PopupHeader isReady={choice !== undefined} showSponsor={choice === null}
-                         onOpenClaimed={() => setActiveTab(ActiveTabs.CLAIMED)}/>
-            {choice === 'welcome' && <WelcomeCard onAnswered={answered}/>}
-            {choice === 'whatsNew' && <WhatsNewCard onAnswered={answered}/>}
-            {choice === 'review' && <ReviewPrompt claimedCount={claimedCount} onAnswered={answered}/>}
-            {choice === 'sponsor' && <SponsorMilestonePrompt claimedCount={claimedCount} onAnswered={answered}/>}
-            <SignInNotice/>
-            <nav className="tabs" aria-label={t("tabsLabel")}>
-                <button type="button" onClick={() => setActiveTab(ActiveTabs.MAIN)}
-                        className={activeTab === ActiveTabs.MAIN ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.MAIN ? 'page' : undefined}>{t("settingsTab")}
-                </button>
-                <button type="button" onClick={() => setActiveTab(ActiveTabs.FREE_GAMES)}
-                        className={activeTab === ActiveTabs.FREE_GAMES ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.FREE_GAMES ? 'page' : undefined}
-                        aria-label={tabNewCount > 0 ? `${t("freeGamesTab")}, ${tPlural("newGamesCount", tabNewCount)}` : undefined}>
-                    {t("freeGamesTab")}
-                    {tabNewCount > 0 && <span className="tab-count">{tabNewCount}</span>}
-                </button>
-                <button type="button" onClick={() => setActiveTab(ActiveTabs.DEALS)}
-                        className={activeTab === ActiveTabs.DEALS ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.DEALS ? 'page' : undefined}>Ofertas
-                </button>
-                <button type="button" onClick={() => setActiveTab(ActiveTabs.CLAIMED)}
-                        className={activeTab === ActiveTabs.CLAIMED ? 'active' : ''}
-                        aria-current={activeTab === ActiveTabs.CLAIMED ? 'page' : undefined}>{t("claimedTab")}
-                </button>
-            </nav>
-            {activeTab === ActiveTabs.MAIN && <Settings newGamesCount={newGames.count}/>}
-            {activeTab === ActiveTabs.FREE_GAMES && <GamesList freeGames={freeGames} newGames={newGames}/>}
-            {activeTab === ActiveTabs.DEALS && <DealsPanel/>}
-            {activeTab === ActiveTabs.CLAIMED && <ClaimedList/>}
-            <Footer/>
+            <div className="app-side">
+                {/* One card at a time: no Donate button while a card shows or before the
+                    choice is read. Cards show on every tab (jx-theme.css places them). */}
+                <PopupHeader isReady={choice !== undefined} showSponsor={choice === null}
+                             onOpenClaimed={() => setActiveTab(ActiveTabs.CLAIMED)}/>
+                <nav className="tabs" aria-label={t("tabsLabel")}>
+                    <button type="button" onClick={() => setActiveTab(ActiveTabs.MAIN)}
+                            className={activeTab === ActiveTabs.MAIN ? 'active' : ''}
+                            aria-current={activeTab === ActiveTabs.MAIN ? 'page' : undefined}>{t("settingsTab")}
+                    </button>
+                    <button type="button" onClick={() => setActiveTab(ActiveTabs.FREE_GAMES)}
+                            className={activeTab === ActiveTabs.FREE_GAMES ? 'active' : ''}
+                            aria-current={activeTab === ActiveTabs.FREE_GAMES ? 'page' : undefined}
+                            aria-label={tabNewCount > 0 ? `${t("freeGamesTab")}, ${tPlural("newGamesCount", tabNewCount)}` : undefined}>
+                        {t("freeGamesTab")}
+                        {tabNewCount > 0 && <span className="tab-count">{tabNewCount}</span>}
+                    </button>
+                    <button type="button" onClick={() => setActiveTab(ActiveTabs.DEALS)}
+                            className={activeTab === ActiveTabs.DEALS ? 'active' : ''}
+                            aria-current={activeTab === ActiveTabs.DEALS ? 'page' : undefined}>Ofertas
+                    </button>
+                    <button type="button" onClick={() => setActiveTab(ActiveTabs.CLAIMED)}
+                            className={activeTab === ActiveTabs.CLAIMED ? 'active' : ''}
+                            aria-current={activeTab === ActiveTabs.CLAIMED ? 'page' : undefined}>{t("claimedTab")}
+                    </button>
+                </nav>
+                <NetworkGlobe/>
+                <Footer/>
+            </div>
+            <div className="app-main">
+                {choice === 'welcome' && <WelcomeCard onAnswered={answered}/>}
+                {choice === 'whatsNew' && <WhatsNewCard onAnswered={answered}/>}
+                {choice === 'review' && <ReviewPrompt claimedCount={claimedCount} onAnswered={answered}/>}
+                {choice === 'sponsor' && <SponsorMilestonePrompt claimedCount={claimedCount} onAnswered={answered}/>}
+                <SignInNotice/>
+                {activeTab === ActiveTabs.MAIN && <Settings newGamesCount={newGames.count}/>}
+                {activeTab === ActiveTabs.FREE_GAMES && <GamesList freeGames={freeGames} newGames={newGames}/>}
+                {activeTab === ActiveTabs.DEALS && <DealsPanel/>}
+                {activeTab === ActiveTabs.CLAIMED && <ClaimedList/>}
+            </div>
         </div>
     );
 }

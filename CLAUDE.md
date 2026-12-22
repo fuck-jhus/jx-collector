@@ -29,6 +29,9 @@ A personal fork of [Free Game Claimer](https://github.com/spin311/epic-free-game
 - No uninstall address, and problem reports go to this repository. Only `checks.yml` is left of the original's workflows.
 - **Windows program** (`desktop/`, Electron): runs the built extension unchanged; see `desktop/README.md`. A browser API the
   extension starts using must also go in `desktop/src/shim.js`. `escritorio.yml` builds and tries its installer.
+- **Look** (`popup/jx-theme.css`, over the original `style.css`): JX Desk's (its `MyTheme`): Geist, ink and paper, light or dark
+  with the system. From 720 px wide (the Windows program) the header, tabs and footer become a side panel. Its values win over
+  the colours the notes below name (green, pink).
 - Keep new code in its own files, so the original's changes merge cleanly (`git fetch upstream`).
 
 ## Where the code lives

@@ -1,6 +1,7 @@
 import {useStorageValue} from "@/entrypoints/hooks/useStorage.ts";
 import {claimedCountLabel, runStatusLabel} from "@/entrypoints/utils/popupText.ts";
 import Icon from "@/entrypoints/components/Icon.tsx";
+import Logo from "@/entrypoints/components/Logo.tsx";
 import {t} from "@/entrypoints/utils/i18n.ts";
 import {withSiteLanguage} from "@/entrypoints/utils/siteLanguage.ts";
 import {isListOnly, LIST_ONLY_KEY} from "@/entrypoints/utils/listOnly.ts";
@@ -28,9 +29,8 @@ function PopupHeader({isReady, showSponsor, onOpenClaimed}: PopupHeaderProps) {
 
     return (
         <header className="app-header">
-            <img className="app-logo" src="/icon/48.png" alt=""/>
             <div className="app-title">
-                <h1>JX Collector</h1>
+                <h1><Logo/></h1>
                 <p>
                     {isReady && (
                         <button type="button" className="header-claimed" onClick={onOpenClaimed}>{claimedCountLabel(counter)}</button>
