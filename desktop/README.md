@@ -16,4 +16,5 @@ npm test && npm run test:simulated       # pruebas; la segunda, con tiendas simu
 npm run dist                             # instalador (en Windows)
 ```
 
-`.github/workflows/escritorio.yml` compila y prueba el instalador en Windows; queda como artefacto `instalador`.
+`.github/workflows/escritorio.yml` compila y prueba el instalador en Windows; queda como artefacto `instalador`. Al subir
+la versión en `package.json`, también lo publica en las versiones del repositorio.
