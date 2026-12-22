@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: escritorio-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -19,8 +23,8 @@ jobs:
         shell: pwsh
         working-directory: desktop
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm --prefix ../wxt-dev-wxt ci
@@ -42,7 +46,7 @@ jobs:
           $running = Get-Process "JX Collector" -ErrorAction SilentlyContinue
           if (-not $running) { throw "The installed program did not stay open" }
           "Window: $($running.MainWindowTitle -join '')"
-          Get-Content "$env:APPDATA/jx-collector/version.txt", "$env:APPDATA/jx-collector/alarms.json"
+          Get-Content "$env:APPDATA/JX Collector/version.txt", "$env:APPDATA/JX Collector/alarms.json" -ErrorAction Stop
       - uses: actions/upload-artifact@v4
         with:
           name: instalador
