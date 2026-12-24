@@ -35,7 +35,7 @@ On a phone? On Android it runs in Firefox for Android: install it from the same 
 - List-only mode: checks the stores and lists their free games without claiming any; claim the ones you want from their cards.
 - Keeps codes that could not be redeemed automatically in the popup, ready to copy.
 - Shows sign-in status for each store and explains store errors. Problems can be reported to GitHub from the popup.
-- Available in 19 languages.
+- Available in 20 languages.
 
 <p>
   <img src="docs/readme/screenshot-2-settings.png" width="49%" alt="Settings: stores and schedule">
@@ -99,6 +99,16 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
 
 <table>
   <tr>
+    <td align="center" valign="top" width="240">
+      <sub>Sponsor</sub><br>
+      <a href="https://store.steampowered.com/app/3422100/Neon_Hyperdrive/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=sponsor&amp;utm_content=spin311"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive-dark.png"><img src="https://raw.githubusercontent.com/spin311/epic-free-games-claim/main/docs/readme/sponsors/neon-hyperdrive.png" height="64" alt="Neon Hyperdrive"></picture><br><b>Neon Hyperdrive</b></a>
+      <br><sub>An action game where every level is a playable music video. Wishlist it on Steam.</sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td align="center" valign="top" width="96">
       <a href="https://github.com/ThudMackie"><img src="https://avatars.githubusercontent.com/u/354200217?v=4&s=128" width="64" height="64" alt="ThudMackie"><br><sub>ThudMackie</sub></a>
     </td>
@@ -130,7 +140,7 @@ Thank you to everyone who sponsors these extensions. [Become a sponsor](https://
 
 - $5 a month (Backer): your name and avatar in this list, in all three extension READMEs.
 - $15 a month (Champion): the biggest personal card in this section (your avatar, your name in bold, a short message and a link to you) and your name in the thank-you line of every release's notes.
-- $25 a month (Sponsor), for an app, game, tool or company: your logo, one line and one link at the top of this section, marked "Sponsor", and the same line in every release's notes and its Ko-fi post. At most two at a time. I review each one first; the tier lists what I don't accept.
+- $100 a month (Sponsor), for an app, game, tool or company: your logo, one line and one link at the top of this section, marked "Sponsor", and the same line in every release's notes and its Ko-fi post. At most two at a time. I review each one first; the tier lists what I don't accept.
 - $50 once, through [GitHub Sponsors](https://github.com/sponsors/spin311?metadata_source=epic-free-games-claim-readme) or [PayPal](https://www.paypal.com/donate/?hosted_button_id=4WXEWMN3QGLGY): a card under Past sponsors, with a short message and a link.
 
 Send your message and link, or your logo for the Sponsor tier, through the [contact form](https://svitspindler.com/contact) or in the PayPal note. I review each one before adding it.
