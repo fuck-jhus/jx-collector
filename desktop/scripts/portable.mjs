@@ -1,15 +1,20 @@
 // Turns electron-builder's unpacked program into the portable folder: a "datos" folder beside the program is what
 // makes it keep everything there (see main.mjs).
-import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
+// Chromium names the extension's storage after its folder unless the manifest has a public key, and this folder moves.
+// Never add one to the installed copy: its users' settings are stored under the name without it.
+const KEY = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAg//8qGpqVhlq2kdarixWvNbyUL08dRjixugtgty/ssA1r2bRssJCttV1mv1Tub+p2abEcL/D49xOv+lVr7yj/KnOP0IX7cpcv50fEKt2ZjY65fr+vIAGOgCbjsVUZzzSK4ludeM9W/JQj0MtDv42dyt129FNYSX7U7M3qV413mY/YiUgyPiV2HzNH/nry9Y6PuEsV/mZAPag8eJOWb1Wl3UkUfExun0GC69XaGWnvGRsbXnLsr10Hw9+aRKgmBf58I16n7wgmZnD/4EjQB8wcBxnTFPrbHgz/bvgS/UFVSxyeULPZi/ODGsSf1TX4YdNngrCDVzOcZFGUq+dffAT4wIDAQAB";
 const out = fileURLToPath(new URL("../out", import.meta.url));
 const folder = join(out, "portable/JX Collector");
 const lines = (...text) => `\ufeff${text.join("\r\n")}\r\n`;
 
 await rm(join(out, "portable"), { recursive: true, force: true });
 await cp(join(out, "win-unpacked"), folder, { recursive: true });
+const manifestPath = join(folder, "resources/app/extension/manifest.json");
+await writeFile(manifestPath, JSON.stringify({ ...JSON.parse(await readFile(manifestPath, "utf8")), key: KEY }, null, 2));
 await mkdir(join(folder, "datos"));
 await writeFile(join(folder, "datos/LEEME.txt"), lines(
     "Aquí se guardan tus sesiones y ajustes. No compartas esta carpeta.",
