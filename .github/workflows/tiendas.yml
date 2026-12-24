@@ -1,4 +1,4 @@
-name: Tiendas reales
+name: Tiendas y navegadores
 
 # Looks at the real stores, signed out, with the extension's own parsers (wxt-dev-wxt/canary) and then with the Windows
 # program (desktop/test/live.mjs). A failed run means a store changed. GitHub emails about failed scheduled runs, which
@@ -8,7 +8,7 @@ on:
     - cron: "23 13 * * 1"
   workflow_dispatch:
   push:
-    paths: ["wxt-dev-wxt/canary/**", "desktop/test/live.mjs", ".github/workflows/tiendas.yml"]
+    paths: ["wxt-dev-wxt/canary/**", "wxt-dev-wxt/release/**", "desktop/test/live.mjs", ".github/workflows/tiendas.yml"]
 
 permissions:
   contents: read
@@ -29,6 +29,26 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Headed browser (Epic refuses headless ones) on a virtual display.
       - run: xvfb-run --auto-servernum npm run canary
+
+  # Whole claims against local stand-ins, a paid order among them, and the popup in Chromium and Firefox, at a phone's
+  # size too. Firefox and geckodriver come with GitHub's Ubuntu image.
+  navegadores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: wxt-dev-wxt
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build:firefox
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run --config vitest.release.config.ts popup phone
+      - run: npm run offline-claims
 
   programa:
     runs-on: windows-latest
