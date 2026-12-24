@@ -9,7 +9,8 @@ const IDLE_RETRY_MS = 60_000;
 
 // Downloads new versions by itself, from the address in package.json ("publish"), and installs one when the
 // program is idle: it lives in the tray for weeks, so waiting for it to be closed could take that long.
-export function startUpdates({ isIdle, onReady }) {
+// The portable copy only says there is one, once per start.
+export function startUpdates({ isPortable, isIdle, onReady, onAvailable }) {
     // Of this start only. The program has no console once installed.
     const file = join(app.getPath("userData"), "updates.log");
     writeFileSync(file, "");
@@ -28,6 +29,10 @@ export function startUpdates({ isIdle, onReady }) {
         if (!isWaiting) void installWhenIdle();
         isWaiting = true;
     });
+    if (isPortable) {
+        autoUpdater.autoDownload = false;
+        autoUpdater.once("update-available", ({ version }) => onAvailable(version));
+    }
     // Already in the log; without a listener it would be thrown.
     autoUpdater.on("error", () => {});
     const check = () => autoUpdater.checkForUpdates().catch(() => {});

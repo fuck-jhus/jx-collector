@@ -1,7 +1,7 @@
 {
   "name": "jx-collector",
   "productName": "JX Collector",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Canjea juegos gratis y avisa ofertas desde la bandeja del sistema",
   "author": "JX NEXUS",
   "license": "GPL-3.0-only",
@@ -17,7 +17,7 @@
     "start": "electron .",
     "test": "node --test test/units.test.mjs",
     "test:simulated": "electron test/simulated.mjs",
-    "dist": "npm run prepare-extension && electron-builder --win --x64 --publish never"
+    "dist": "npm run prepare-extension && electron-builder --win --x64 --publish never && node scripts/portable.mjs"
   },
   "build": {
     "appId": "com.jxnexus.collector",

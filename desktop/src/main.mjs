@@ -1,6 +1,6 @@
 import { app, BrowserWindow, ipcMain, Menu, nativeImage, nativeTheme, Notification, powerMonitor, session, shell, Tray } from "electron";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { Alarms } from "./alarms.mjs";
 import { linkTarget, matchesPattern } from "./links.mjs";
 import { startUpdates } from "./updates.mjs";
@@ -9,6 +9,7 @@ const HIDDEN_FLAG = "--hidden";
 // What the installer starts the program with after an update.
 const UPDATED_FLAG = "--updated";
 const FIRST_WINDOW_DELAY_MS = 700;
+const PORTABLE_ZIP = "https://github.com/fuck-jhus/jx-collector/releases/latest/download/JX-Collector-Portable.zip";
 const PARTITION = "persist:jx-collector";
 const extensionPath = join(import.meta.dirname, "../extension");
 const iconPath = join(extensionPath, "icon/128.png");
@@ -19,8 +20,8 @@ let tray = null;
 let alarms = null;
 let extension = null;
 let isQuitting = false;
-// Set once a new version is downloaded: installs it and starts the program again.
-let installUpdate = null;
+// The tray menu's entry for a new version, once there is one.
+let updateItem = null;
 // Store pages, by the id chrome.tabs uses for them (their webContents id).
 const storeWindows = new Map();
 const notices = new Map();
@@ -31,6 +32,10 @@ app.setAppUserModelId("com.jxnexus.collector");
 // Fixed, so a notice left in Windows' notification center still opens this program after a restart.
 if (process.platform === "win32") app.setToastActivatorCLSID("{F68CBF3C-196C-488D-94B1-D4200B8FB09B}");
 if (process.env.JX_USER_DATA) app.setPath("userData", process.env.JX_USER_DATA);
+// The portable copy comes with this folder beside the program (scripts/portable.mjs) and keeps everything in it.
+const portableData = join(dirname(process.execPath), "datos");
+const isPortable = app.isPackaged && existsSync(portableData);
+if (isPortable) app.setPath("userData", portableData);
 
 if (!app.requestSingleInstanceLock()) {
     app.quit();
@@ -70,11 +75,11 @@ async function start() {
         if (!process.argv.includes(HIDDEN_FLAG) && !process.argv.includes(UPDATED_FLAG)) showMain();
     }, FIRST_WINDOW_DELAY_MS);
     powerMonitor.on("resume", () => alarms.check());
-    if (app.isPackaged) startUpdates({ isIdle, onReady: updateReady });
+    if (app.isPackaged) startUpdates({ isPortable, isIdle, onReady: updateReady, onAvailable: updateAvailable });
 }
 
 function updateReady(version, install) {
-    installUpdate = install;
+    updateItem = { label: "Reiniciar para actualizar", click: install };
     updateTrayMenu();
     if (mainWindow?.isVisible()) {
         calls["notifications.create"](undefined, {
@@ -82,6 +87,16 @@ function updateReady(version, install) {
             message: "Se instalará solo cuando cierres la ventana.",
         });
     }
+}
+
+// The portable copy only tells: nothing installs it, so nothing can replace it.
+function updateAvailable(version) {
+    updateItem = { label: `Descargar la versión ${version}`, click: () => void shell.openExternal(PORTABLE_ZIP) };
+    updateTrayMenu();
+    calls["notifications.create"](undefined, {
+        title: `Hay una nueva versión: ${version}`,
+        message: "Descárgala con clic derecho en el icono de JX Collector, junto al reloj.",
+    });
 }
 
 // Nothing on screen and no claim going, so a restart interrupts nothing.
@@ -178,9 +193,7 @@ function updateTrayMenu() {
             },
         },
         { type: "separator" },
-        installUpdate
-            ? { label: "Reiniciar para actualizar", click: installUpdate }
-            : { label: `Versión ${app.getVersion()}`, enabled: false },
+        updateItem ?? { label: `Versión ${app.getVersion()}`, enabled: false },
         { label: "Salir", click: () => app.quit() },
     ]));
 }

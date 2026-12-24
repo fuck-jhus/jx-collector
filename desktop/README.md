@@ -29,5 +29,7 @@ abierta ni un canje en curso, o al elegir "Reiniciar para actualizar" en la band
 
 - El repositorio tiene que seguir público: el programa baja las versiones sin cuenta.
 - Un cambio solo en `wxt-dev-wxt/` no llega al programa hasta que se sube la versión aquí.
+- La versión portable (`scripts/portable.mjs`) es el mismo programa con una carpeta `datos` al lado, donde guarda todo. No
+  se actualiza sola: avisa y ofrece el .zip nuevo. `test/portable.mjs` la prueba.
 - `test/update.mjs` (en el workflow) actualiza desde la 0.2.0 y luego a una versión de mentira, y comprueba que la
   sesión y los ajustes siguen.
