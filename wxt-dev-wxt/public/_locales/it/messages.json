@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: giochi gratis Epic, Steam"
+    "message": "JX Collector: giochi gratis Epic, Steam"
   },
   "extDescription": {
     "message": "Riscatta in automatico i giochi gratuiti di Epic Games Store, Steam, GOG, IndieGala e Prime Gaming. Basta restare connesso."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "it"
@@ -440,10 +440,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: risolvi il captcha e il riscatto si completerà da solo."
+    "message": "JX Collector: risolvi il captcha e il riscatto si completerà da solo."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: fai quello che chiede questa pagina e il riscatto si completerà da solo."
+    "message": "JX Collector: fai quello che chiede questa pagina e il riscatto si completerà da solo."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -685,7 +685,7 @@
     "message": "Apri su Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Ti piace Free Game Claimer?"
+    "message": "Ti piace JX Collector?"
   },
   "reviewPromptBody_one": {
     "message": "Ha riscattato $COUNT$ gioco per te. Una valutazione veloce aiuta altri giocatori a scoprire l'estensione.",
@@ -775,7 +775,7 @@
     "message": "Scopri di più"
   },
   "welcomeTitle": {
-    "message": "Come funziona Free Game Claimer"
+    "message": "Come funziona JX Collector"
   },
   "welcomeText": {
     "message": "Riscatta i giochi gratuiti con gli account degli store a cui sei connesso in questo browser. Se lo sei già, non devi fare nulla."

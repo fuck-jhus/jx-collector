@@ -41,7 +41,6 @@ test("stores open here, other sites in the browser, the rest nowhere", () => {
     assert.equal(linkTarget("https://www.gog.com/"), "store");
     assert.equal(linkTarget("https://epicgames.com.evil.example/"), "browser");
     assert.equal(linkTarget("https://notgog.com/"), "browser");
-    assert.equal(linkTarget("https://svitspindler.com/free-game-claimer?welcome=1#setup"), "nowhere");
     for (const address of ["file:///C:/Windows/system32/calc.exe", "ms-settings:", "http://gog.com", "nada"]) {
         assert.equal(linkTarget(address), "nowhere");
     }

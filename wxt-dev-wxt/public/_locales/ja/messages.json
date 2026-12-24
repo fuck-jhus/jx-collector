@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Epic Games Store、Steam、GOG、IndieGala、Prime Gaming の無料ゲームを自動で入手。ログインしておくだけ。"
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "ja"
@@ -442,10 +442,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: CAPTCHA を解決すると、入手は自動で完了します。"
+    "message": "JX Collector: CAPTCHA を解決すると、入手は自動で完了します。"
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: このページの指示に従うと、入手は自動で完了します。"
+    "message": "JX Collector: このページの指示に従うと、入手は自動で完了します。"
   },
   "captchaTabTitle": {
     "message": "CAPTCHA"
@@ -687,7 +687,7 @@
     "message": "Amazon で開く"
   },
   "reviewPromptTitle": {
-    "message": "Free Game Claimer を気に入っていただけましたか？"
+    "message": "JX Collector を気に入っていただけましたか？"
   },
   "reviewPromptBody_one": {
     "message": "$COUNT$ 本のゲームを入手しました。評価をいただけると、ほかのプレイヤーが見つけやすくなります。",
@@ -777,7 +777,7 @@
     "message": "続きを読む"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer の使い方"
+    "message": "JX Collector の使い方"
   },
   "welcomeText": {
     "message": "このブラウザでログインしているストアアカウントで無料ゲームを入手します。すでにログインしていれば、何もする必要はありません。"

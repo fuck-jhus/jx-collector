@@ -84,44 +84,16 @@ describe('handleInstall', () => {
     expect(await getStorageItem('welcomePending')).toBe(true);
   });
 
-  it('opens the setup section of the website', async () => {
-    const create = vi.spyOn(fakeBrowser.tabs, 'create').mockResolvedValue({} as never);
-    const runner = Object.create(background);
-    runner.listGamesAfterInstall = async () => {};
-
-    await runner.handleInstall({ reason: 'install' });
-
-    expect(create).toHaveBeenCalledTimes(1);
-    expect(create).toHaveBeenCalledWith({ url: 'https://svitspindler.com/free-game-claimer?welcome=1#setup', active: true });
-  });
-
-  it("opens the setup section in the popup's language when it has a translation", async () => {
-    const englishGetMessage = fakeBrowser.i18n.getMessage;
-    const getMessage = vi.spyOn(fakeBrowser.i18n, 'getMessage').mockImplementation(((name: string, substitutions?: string | string[]) =>
-      name === 'catalogLocale' ? 'zh_CN' : englishGetMessage(name, substitutions)) as typeof englishGetMessage);
-    const create = vi.spyOn(fakeBrowser.tabs, 'create').mockResolvedValue({} as never);
-    const runner = Object.create(background);
-    runner.listGamesAfterInstall = async () => {};
-
-    try {
-      await runner.handleInstall({ reason: 'install' });
-    } finally {
-      getMessage.mockRestore();
-    }
-
-    expect(create).toHaveBeenCalledWith({ url: 'https://svitspindler.com/free-game-claimer?welcome=1&lang=zh-CN#setup', active: true });
-  });
-
-  it('still lists and schedules when the tab cannot open', async () => {
-    vi.spyOn(fakeBrowser.tabs, 'create').mockRejectedValue(new Error('no window') as never);
+  it('opens no tab: the popup card explains the setup', async () => {
+    const create = vi.spyOn(fakeBrowser.tabs, 'create');
     const runner = Object.create(background);
     let listed = 0;
     runner.listGamesAfterInstall = async () => { listed++; };
 
     await runner.handleInstall({ reason: 'install' });
 
+    expect(create).not.toHaveBeenCalled();
     expect(listed).toBe(1);
-    expect(await getStorageItem('firstClaimAt')).not.toBeNull();
   });
 
   // The original project counts uninstalls at its own address; this copy must not add to them.

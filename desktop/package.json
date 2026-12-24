@@ -1,7 +1,7 @@
 {
   "name": "jx-collector",
   "productName": "JX Collector",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Canjea juegos gratis y avisa ofertas desde la bandeja del sistema",
   "author": "JX NEXUS",
   "license": "GPL-3.0-only",
@@ -51,6 +51,13 @@
         "es_ES"
       ],
       "deleteAppDataOnUninstall": false
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/fuck-jhus/jx-collector/releases/latest/download"
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

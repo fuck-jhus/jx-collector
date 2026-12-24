@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Сам забирає безплатні ігри з Epic Games Store, Steam, GOG, IndieGala та Prime Gaming. Просто не виходьте з акаунтів."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "uk"
@@ -496,10 +496,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: розв’яжіть капчу, і отримання гри завершиться саме."
+    "message": "JX Collector: розв’яжіть капчу, і отримання гри завершиться саме."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: виконайте те, що просить ця сторінка, і отримання гри завершиться саме."
+    "message": "JX Collector: виконайте те, що просить ця сторінка, і отримання гри завершиться саме."
   },
   "captchaTabTitle": {
     "message": "Капча"
@@ -741,7 +741,7 @@
     "message": "Відкрити Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Подобається Free Game Claimer?"
+    "message": "Подобається JX Collector?"
   },
   "reviewPromptBody_one": {
     "message": "Розширення отримало для вас $COUNT$ гру. Ваша оцінка допоможе іншим гравцям знайти його.",
@@ -867,7 +867,7 @@
     "message": "Докладніше"
   },
   "welcomeTitle": {
-    "message": "Як працює Free Game Claimer"
+    "message": "Як працює JX Collector"
   },
   "welcomeText": {
     "message": "Розширення забирає безплатні ігри на акаунти магазинів, у які ви ввійшли в цьому браузері. Якщо вхід уже виконано, робити нічого не потрібно."

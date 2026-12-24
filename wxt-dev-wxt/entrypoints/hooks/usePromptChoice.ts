@@ -23,7 +23,7 @@ export function usePromptChoice(): PromptChoiceState {
             .then((stored) => {
                 const count = typeof stored.counter === "number" ? stored.counter : 0;
                 setClaimedCount(count);
-                setChoice(choosePrompt({
+                const wanted = choosePrompt({
                     claimedCount: count,
                     reviewAnswer: stored[REVIEW_PROMPT_KEY],
                     reviewAnsweredAt: stored[REVIEW_PROMPT_ANSWERED_AT_KEY],
@@ -32,7 +32,9 @@ export function usePromptChoice(): PromptChoiceState {
                     welcomePending: stored[WELCOME_PENDING_KEY],
                     now: Date.now(),
                     env: {isFirefox: import.meta.env.FIREFOX === true, extensionId: browser.runtime.id},
-                }));
+                });
+                // The others ask for a store review or a donation, or announce the original project's releases.
+                setChoice(wanted === 'welcome' ? wanted : null);
             })
             .catch(() => setChoice(null));
     }, []);

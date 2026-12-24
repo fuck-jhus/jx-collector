@@ -24,6 +24,14 @@ manifest.default_locale = LOCALE;
 for (const catalog of await readdir(join(target, "_locales"))) {
     if (catalog !== LOCALE) await rm(join(target, "_locales", catalog), { recursive: true });
 }
+// The extension's texts speak of an extension, a browser and its tabs; these say the same of a program.
+const messagesPath = join(target, "_locales", LOCALE, "messages.json");
+const messages = JSON.parse(await readFile(messagesPath, "utf8"));
+for (const [key, message] of Object.entries(JSON.parse(await readFile(join(root, "src/texts.json"), "utf8")))) {
+    if (!messages[key]) throw new Error(`The extension has no message ${key}`);
+    messages[key].message = message;
+}
+await writeFile(messagesPath, JSON.stringify(messages));
 // Electron has no runtime registration of content scripts. Prime Gaming's stay out: it isn't offered here.
 manifest.content_scripts.push(
     { matches: ["https://www.gog.com/*"], js: ["content-scripts/gog.js"] },

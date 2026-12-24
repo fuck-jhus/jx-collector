@@ -10,8 +10,6 @@ export function linkTarget(address) {
         return "nowhere";
     }
     if (url.protocol !== "https:") return "nowhere";
-    // The original project's welcome page is about its browser extension.
-    if (url.hostname === "svitspindler.com" && url.searchParams.has("welcome")) return "nowhere";
     return STORE_DOMAINS.some((domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`)) ? "store" : "browser";
 }
 

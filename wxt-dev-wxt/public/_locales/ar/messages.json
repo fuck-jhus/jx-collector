@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "احصل تلقائيًا على الألعاب المجانية من Epic Games Store وSteam وGOG وIndieGala وPrime Gaming. كل ما عليك هو البقاء مسجلًا للدخول."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "ar"
@@ -550,10 +550,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: حل الكابتشا وسيكتمل الحصول من تلقاء نفسه."
+    "message": "JX Collector: حل الكابتشا وسيكتمل الحصول من تلقاء نفسه."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: افعل ما تطلبه هذه الصفحة وسيكتمل الحصول من تلقاء نفسه."
+    "message": "JX Collector: افعل ما تطلبه هذه الصفحة وسيكتمل الحصول من تلقاء نفسه."
   },
   "captchaTabTitle": {
     "message": "كابتشا"
@@ -795,7 +795,7 @@
     "message": "افتح على Amazon"
   },
   "reviewPromptTitle": {
-    "message": "هل تستمتع بـ Free Game Claimer؟"
+    "message": "هل تستمتع بـ JX Collector؟"
   },
   "reviewPromptBody_one": {
     "message": "حصلت لك على $COUNT$ لعبة. تقييم سريع يساعد لاعبين آخرين على العثور عليه.",
@@ -957,7 +957,7 @@
     "message": "اقرأ المزيد"
   },
   "welcomeTitle": {
-    "message": "كيف يعمل Free Game Claimer"
+    "message": "كيف يعمل JX Collector"
   },
   "welcomeText": {
     "message": "يحصل على الألعاب المجانية باستخدام حسابات المتاجر التي سجلت الدخول إليها في هذا المتصفح. إذا كنت مسجلًا للدخول بالفعل، فلا شيء عليك فعله."

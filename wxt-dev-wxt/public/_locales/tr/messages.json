@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Epic Games Store, Steam, GOG, IndieGala ve Prime Gaming'den ücretsiz oyunları otomatik olarak alın. Giriş yapmış olmanız yeterli."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "tr"
@@ -442,10 +442,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: captcha'yı çözün, alım kendiliğinden tamamlanacak."
+    "message": "JX Collector: captcha'yı çözün, alım kendiliğinden tamamlanacak."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: Sayfada istenen işlemi tamamlayın. Oyun otomatik olarak alınacak."
+    "message": "JX Collector: Sayfada istenen işlemi tamamlayın. Oyun otomatik olarak alınacak."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -687,7 +687,7 @@
     "message": "Amazon'da aç"
   },
   "reviewPromptTitle": {
-    "message": "Free Game Claimer hoşunuza gitti mi?"
+    "message": "JX Collector hoşunuza gitti mi?"
   },
   "reviewPromptBody_one": {
     "message": "Sizin için $COUNT$ oyun aldı. Kısa bir puanlama, diğer oyuncuların bulmasına yardımcı olur.",
@@ -777,7 +777,7 @@
     "message": "Devamını oku"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer nasıl çalışır"
+    "message": "JX Collector nasıl çalışır"
   },
   "welcomeText": {
     "message": "Bu tarayıcıda giriş yaptığınız mağaza hesaplarıyla ücretsiz oyunları alır. Zaten giriş yaptıysanız yapmanız gereken bir şey yok."

@@ -16,5 +16,18 @@ npm test && npm run test:simulated       # pruebas; la segunda, con tiendas simu
 npm run dist                             # instalador (en Windows)
 ```
 
-`.github/workflows/escritorio.yml` compila y prueba el instalador en Windows; queda como artefacto `instalador`. Al subir
-la versión en `package.json`, también lo publica en las versiones del repositorio.
+- `src/texts.json`: los textos que en la extensión hablan de "navegador" o "extensión", dichos para un programa.
+
+`.github/workflows/escritorio.yml` compila y prueba el instalador en Windows; queda como artefacto `instalador`.
+
+## Actualizaciones
+
+Al subir la versión en `package.json`, el workflow la publica como la última versión del repositorio y los programas
+instalados la bajan solos (`src/updates.mjs`): miran al abrir y cada 6 horas, y la instalan cuando no hay ninguna ventana
+abierta ni un canje en curso, o al elegir "Reiniciar para actualizar" en la bandeja. Lo que hicieron queda en
+`%APPDATA%\JX Collector\updates.log`.
+
+- El repositorio tiene que seguir público: el programa baja las versiones sin cuenta.
+- Un cambio solo en `wxt-dev-wxt/` no llega al programa hasta que se sube la versión aquí.
+- `test/update.mjs` (en el workflow) actualiza desde la 0.2.0 y luego a una versión de mentira, y comprueba que la
+  sesión y los ajustes siguen.

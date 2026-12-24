@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Automaticky získava hry zadarmo z Epic Games Store, Steam, GOG, IndieGala a Prime Gaming. Stačí zostať prihlásený v prehliadači."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "sk"
@@ -469,10 +469,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: vyriešte captchu a získavanie sa dokončí samo."
+    "message": "JX Collector: vyriešte captchu a získavanie sa dokončí samo."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: urobte, čo táto stránka žiada, a získavanie sa dokončí samo."
+    "message": "JX Collector: urobte, čo táto stránka žiada, a získavanie sa dokončí samo."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -714,7 +714,7 @@
     "message": "Otvoriť na Amazone"
   },
   "reviewPromptTitle": {
-    "message": "Páči sa vám Free Game Claimer?"
+    "message": "Páči sa vám JX Collector?"
   },
   "reviewPromptBody_one": {
     "message": "Rozšírenie vám už získalo $COUNT$ hru. Krátke hodnotenie pomôže ostatným hráčom nájsť ho.",
@@ -822,7 +822,7 @@
     "message": "Čítať viac"
   },
   "welcomeTitle": {
-    "message": "Ako funguje Free Game Claimer"
+    "message": "Ako funguje JX Collector"
   },
   "welcomeText": {
     "message": "Rozšírenie získava hry zadarmo na účty obchodov prihlásené v tomto prehliadači. Ak ste už prihlásený, netreba nič robiť."

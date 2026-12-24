@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Sichert automatisch Gratis-Spiele vom Epic Games Store, von Steam, GOG, IndieGala und Prime Gaming. Bleiben Sie einfach angemeldet."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "de"
@@ -442,10 +442,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: Lösen Sie das Captcha, dann beendet sich die Sicherung von selbst."
+    "message": "JX Collector: Lösen Sie das Captcha, dann beendet sich die Sicherung von selbst."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: Tun Sie, was diese Seite verlangt, dann beendet sich die Sicherung von selbst."
+    "message": "JX Collector: Tun Sie, was diese Seite verlangt, dann beendet sich die Sicherung von selbst."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -687,7 +687,7 @@
     "message": "Bei Amazon öffnen"
   },
   "reviewPromptTitle": {
-    "message": "Gefällt Ihnen Free Game Claimer?"
+    "message": "Gefällt Ihnen JX Collector?"
   },
   "reviewPromptBody_one": {
     "message": "Es hat $COUNT$ Spiel für Sie gesichert. Eine kurze Bewertung hilft anderen Spielern, es zu finden.",
@@ -777,7 +777,7 @@
     "message": "Mehr lesen"
   },
   "welcomeTitle": {
-    "message": "So funktioniert Free Game Claimer"
+    "message": "So funktioniert JX Collector"
   },
   "welcomeText": {
     "message": "Es sichert Gratis-Spiele mit den Store-Konten, bei denen Sie in diesem Browser angemeldet sind. Wenn Sie schon angemeldet sind, müssen Sie nichts tun."

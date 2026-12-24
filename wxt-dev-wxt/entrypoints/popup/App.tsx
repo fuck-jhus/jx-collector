@@ -46,10 +46,8 @@ function App() {
     return (
         <div className="App">
             <div className="app-side">
-                {/* One card at a time: no Donate button while a card shows or before the
-                    choice is read. Cards show on every tab (jx-theme.css places them). */}
-                <PopupHeader isReady={choice !== undefined} showSponsor={choice === null}
-                             onOpenClaimed={() => setActiveTab(ActiveTabs.CLAIMED)}/>
+                {/* Cards show on every tab (jx-theme.css places them). */}
+                <PopupHeader isReady={choice !== undefined} onOpenClaimed={() => setActiveTab(ActiveTabs.CLAIMED)}/>
                 <nav className="tabs" aria-label={t("tabsLabel")}>
                     <button type="button" onClick={() => setActiveTab(ActiveTabs.MAIN)}
                             className={activeTab === ActiveTabs.MAIN ? 'active' : ''}

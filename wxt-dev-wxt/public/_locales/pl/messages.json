@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer: Epic, Steam, GOG, Prime"
+    "message": "JX Collector: Epic, Steam, GOG, Prime"
   },
   "extDescription": {
     "message": "Automatycznie odbieraj darmowe gry z Epic Games Store, Steam, GOG, IndieGala i Prime Gaming. Wystarczy się zalogować."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "pl"
@@ -494,10 +494,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer: rozwiąż captchę, a odbieranie zakończy się samo."
+    "message": "JX Collector: rozwiąż captchę, a odbieranie zakończy się samo."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer: zrób to, o co prosi ta strona, a odbieranie zakończy się samo."
+    "message": "JX Collector: zrób to, o co prosi ta strona, a odbieranie zakończy się samo."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -739,7 +739,7 @@
     "message": "Otwórz na Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Podoba Ci się Free Game Claimer?"
+    "message": "Podoba Ci się JX Collector?"
   },
   "reviewPromptBody_one": {
     "message": "Odebrano dla Ciebie $COUNT$ grę. Krótka ocena pomoże innym graczom znaleźć to rozszerzenie.",
@@ -865,7 +865,7 @@
     "message": "Czytaj więcej"
   },
   "welcomeTitle": {
-    "message": "Jak działa Free Game Claimer"
+    "message": "Jak działa JX Collector"
   },
   "welcomeText": {
     "message": "Rozszerzenie odbiera darmowe gry na konta sklepów, na które logujesz się w tej przeglądarce. Jeśli konta są już zalogowane, nie musisz nic robić."

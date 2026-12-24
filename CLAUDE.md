@@ -26,9 +26,13 @@ A personal fork of [Free Game Claimer](https://github.com/spin311/epic-free-game
 - **Deals** (`utils/dealsApi.ts`, `utils/deals.ts`, `components/DealsPanel.tsx`): IsThereAnyDeal prices for Guatemala,
   checked every 6 hours by their own alarm; the user's API key stays in `storage.local`. New texts here are Spanish only.
 - `notifications` and `api.isthereanydeal.com` are required permissions, and notices are on from install.
+- No links to the original author's website: no Donate, Contact, welcome tab, review, donation or What's new cards (their
+  files stay, for merging; `usePromptChoice.ts` shows only the welcome card). The footer credits the original project.
 - No uninstall address, and problem reports go to this repository. Only `checks.yml` is left of the original's workflows.
 - **Windows program** (`desktop/`, Electron): runs the built extension unchanged; see `desktop/README.md`. A browser API the
   extension starts using must also go in `desktop/src/shim.js`. `escritorio.yml` builds and tries its installer.
+  Raising `desktop/package.json`'s version publishes a release that every installed program installs by itself (needs the
+  repository public). `desktop/src/texts.json` rewords the messages that say extension or browser: reword there too.
 - **Look** (`popup/jx-theme.css`, over the original `style.css`): JX Desk's (its `MyTheme`): Geist, ink and paper, light or dark
   with the system. From 720 px wide (the Windows program) the header, tabs and footer become a side panel. Its values win over
   the colours the notes below name (green, pink).

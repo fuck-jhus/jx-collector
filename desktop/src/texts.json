@@ -1,0 +1,16 @@
+{
+  "claimedEmpty": "Aquí aparecen los juegos que reclama el programa.",
+  "notificationsRequestFailed": "No se pudieron activar los avisos. Revisa en la configuración de Windows que JX Collector pueda mostrar notificaciones y vuelve a intentarlo.",
+  "scheduleHourTooltip": "La revisión del día espera a esta hora; si el programa está cerrado a esa hora, se hace cuando lo vuelvas a abrir ese día.",
+  "frequencyBrowserStart": "Al abrir el programa",
+  "healthNetworkHelp": "El programa no pudo conectarse a $STORE$, ni siquiera tras reintentarlo. Suele resolverse solo. Si sigue pasando, comprueba que $STORE$ se abre en tu navegador y si una VPN, un filtro DNS o un bloqueador de anuncios lo está bloqueando.",
+  "healthChangedHelp": "$STORE$ respondió de una forma que el programa no reconoce, así que probablemente la tienda cambió. El programa necesita una actualización: por favor, avísanos.",
+  "healthCaptchaHelp": "$STORE$ pide resolver un captcha en su ventana abierta. Resuélvelo allí y el juego se terminará de reclamar solo.",
+  "healthActionHelp": "$STORE$ quiere que antes hagas algo en la página de un juego, como confirmar tu edad o pasar una verificación de seguridad. Hazlo en su ventana abierta y el juego se terminará de reclamar solo, o presiona «Reintentar» cuando lo hayas hecho.",
+  "healthActionHelpListOnly": "$STORE$ quiere que antes hagas algo en la página de un juego, como confirmar tu edad o pasar una verificación de seguridad. Hazlo en su ventana abierta y el juego se terminará de reclamar solo, o presiona «Reclamar» en la tarjeta del juego cuando lo hayas hecho.",
+  "healthNotFreeHelp": "El pedido en $STORE$ mostraba un precio para un juego que el programa tenía como gratis, así que no hizo el pedido. Volverá a intentarlo con ese juego más tarde.",
+  "healthEpicOrderUnchecked": "El programa no pudo comprobar el precio del pedido en Epic, así que no se hizo; se reintentará mañana",
+  "healthEpicCaptcha": "Epic pide resolver un captcha en su ventana abierta para terminar de reclamar el juego",
+  "accessRequestFailed": "El programa no pudo activar el acceso a $SITE$. Vuelve a intentarlo.",
+  "welcomeText": "Reclama juegos gratis con tus cuentas de las tiendas. Inicia sesión en ellas desde este programa: sus sesiones son aparte de las de tu navegador."
+}

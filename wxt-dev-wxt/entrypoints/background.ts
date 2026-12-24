@@ -188,8 +188,7 @@ import {
   PENDING_NOTIFICATIONS_REQUEST_KEY,
 } from "@/entrypoints/utils/newGameNotice.ts";
 import {markWhatsNewSeen} from "@/entrypoints/utils/whatsNew.ts";
-import {WELCOME_PENDING_KEY, WELCOME_URL} from "@/entrypoints/utils/welcome.ts";
-import {withSiteLanguage} from "@/entrypoints/utils/siteLanguage.ts";
+import {WELCOME_PENDING_KEY} from "@/entrypoints/utils/welcome.ts";
 import {INSTALLED_ON_KEY} from "@/entrypoints/utils/uninstallPage.ts";
 import {todayUtc} from "@/entrypoints/utils/lifecycleUrls.ts";
 import {
@@ -1381,17 +1380,10 @@ export const background = {
       await setStorageItem(WELCOME_PENDING_KEY, true);
       await browser.alarms.create(FIRST_CLAIM_ALARM, { when: Date.parse(firstClaimAt) });
       await logActivity(`installed ${extensionVersion()}; first claim ${firstClaimAt}`);
-      // Before the welcome tab. The install date is what the uninstall address reports
-      // as "kept for"; a failed write only leaves `installed` out of the address.
       try {
         await setStorageItem(INSTALLED_ON_KEY, todayUtc(new Date()));
       } catch (e) {
         await logError("saveInstalledOn", e);
-      }
-      try {
-        await browser.tabs.create({ url: withSiteLanguage(WELCOME_URL), active: true });
-      } catch (e) {
-        await logError("openWelcomePage", e);
       }
       await this.listGamesAfterInstall();
     }

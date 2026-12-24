@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer : jeux gratuits Epic, Steam"
+    "message": "JX Collector : jeux gratuits Epic, Steam"
   },
   "extDescription": {
     "message": "Récupérez automatiquement les jeux gratuits d’Epic Games Store, Steam, GOG, IndieGala et Prime Gaming. Restez connecté."
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "fr"
@@ -440,10 +440,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer : résolvez le captcha et la récupération se terminera toute seule."
+    "message": "JX Collector : résolvez le captcha et la récupération se terminera toute seule."
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer : faites ce que demande cette page et la récupération se terminera toute seule."
+    "message": "JX Collector : faites ce que demande cette page et la récupération se terminera toute seule."
   },
   "captchaTabTitle": {
     "message": "Captcha"
@@ -685,7 +685,7 @@
     "message": "Ouvrir sur Amazon"
   },
   "reviewPromptTitle": {
-    "message": "Vous aimez Free Game Claimer ?"
+    "message": "Vous aimez JX Collector ?"
   },
   "reviewPromptBody_one": {
     "message": "Il a récupéré $COUNT$ jeu pour vous. Une note rapide aide d’autres joueurs à le trouver.",
@@ -775,7 +775,7 @@
     "message": "En savoir plus"
   },
   "welcomeTitle": {
-    "message": "Comment fonctionne Free Game Claimer",
+    "message": "Comment fonctionne JX Collector",
     "description": "Title of the welcome card at the top of the popup, shown to fresh installs."
   },
   "welcomeText": {

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Free Game Claimer：自動領取 Epic、Steam、GOG 免費遊戲"
+    "message": "JX Collector：自動領取 Epic、Steam、GOG 免費遊戲"
   },
   "extDescription": {
     "message": "自動領取 Epic Games Store、Steam、GOG、IndieGala 和 Prime Gaming 的免費遊戲。保持登入即可。"
   },
   "extActionTitle": {
-    "message": "Free Game Claimer"
+    "message": "JX Collector"
   },
   "catalogLocale": {
     "message": "zh_TW"
@@ -440,10 +440,10 @@
     }
   },
   "captchaNotice": {
-    "message": "Free Game Claimer：完成驗證碼後，領取會自動完成。"
+    "message": "JX Collector：完成驗證碼後，領取會自動完成。"
   },
   "epicActionNotice": {
-    "message": "Free Game Claimer：依此頁面的要求完成後，領取會自動完成。"
+    "message": "JX Collector：依此頁面的要求完成後，領取會自動完成。"
   },
   "captchaTabTitle": {
     "message": "驗證碼"
@@ -685,7 +685,7 @@
     "message": "在 Amazon 開啟"
   },
   "reviewPromptTitle": {
-    "message": "喜歡 Free Game Claimer 嗎？"
+    "message": "喜歡 JX Collector 嗎？"
   },
   "reviewPromptBody_one": {
     "message": "它已為你領取了 $COUNT$ 款遊戲。花幾秒評個分，能幫其他玩家找到它。",
@@ -775,7 +775,7 @@
     "message": "了解詳情"
   },
   "welcomeTitle": {
-    "message": "Free Game Claimer 如何運作",
+    "message": "JX Collector 如何運作",
     "description": "Title of the welcome card at the top of the popup, shown to fresh installs."
   },
   "welcomeText": {

@@ -3,8 +3,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Alarms } from "./alarms.mjs";
 import { linkTarget, matchesPattern } from "./links.mjs";
+import { startUpdates } from "./updates.mjs";
 
 const HIDDEN_FLAG = "--hidden";
+// What the installer starts the program with after an update.
+const UPDATED_FLAG = "--updated";
 const FIRST_WINDOW_DELAY_MS = 700;
 const PARTITION = "persist:jx-collector";
 const extensionPath = join(import.meta.dirname, "../extension");
@@ -16,6 +19,8 @@ let tray = null;
 let alarms = null;
 let extension = null;
 let isQuitting = false;
+// Set once a new version is downloaded: installs it and starts the program again.
+let installUpdate = null;
 // Store pages, by the id chrome.tabs uses for them (their webContents id).
 const storeWindows = new Map();
 const notices = new Map();
@@ -62,9 +67,28 @@ async function start() {
     // On a first start the background still stores its defaults, which the window reads once as it opens.
     setTimeout(() => {
         createMain();
-        if (!process.argv.includes(HIDDEN_FLAG)) showMain();
+        if (!process.argv.includes(HIDDEN_FLAG) && !process.argv.includes(UPDATED_FLAG)) showMain();
     }, FIRST_WINDOW_DELAY_MS);
     powerMonitor.on("resume", () => alarms.check());
+    if (app.isPackaged) startUpdates({ isIdle, onReady: updateReady });
+}
+
+function updateReady(version, install) {
+    installUpdate = install;
+    updateTrayMenu();
+    if (mainWindow?.isVisible()) {
+        calls["notifications.create"](undefined, {
+            title: `JX Collector ${version} está listo`,
+            message: "Se instalará solo cuando cierres la ventana.",
+        });
+    }
+}
+
+// Nothing on screen and no claim going, so a restart interrupts nothing.
+async function isIdle() {
+    if (BrowserWindow.getAllWindows().some((window) => window.isVisible()) || storeWindows.size > 0) return false;
+    const { isClaiming } = await background.webContents.executeJavaScript('chrome.storage.local.get("isClaiming")');
+    return !isClaiming;
 }
 
 const ownUrl = (page) => `chrome-extension://${extension.id}/${page}`;
@@ -154,6 +178,9 @@ function updateTrayMenu() {
             },
         },
         { type: "separator" },
+        installUpdate
+            ? { label: "Reiniciar para actualizar", click: installUpdate }
+            : { label: `Versión ${app.getVersion()}`, enabled: false },
         { label: "Salir", click: () => app.quit() },
     ]));
 }

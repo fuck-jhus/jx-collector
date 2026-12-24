@@ -1,8 +1,8 @@
 name: Programa de Windows
 
 # Builds the installer on Windows, tries the program there against simulated stores, then installs it and
-# starts the installed copy. The installer is the run's artifact and, once per version in desktop/package.json,
-# a prerelease of this repository.
+# starts the installed copy, and checks that updating keeps the sessions. The installer is the run's artifact and, once
+# per version in desktop/package.json, this repository's latest release: the installed programs update from it.
 on:
   workflow_dispatch:
   push:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         shell: pwsh
@@ -48,6 +48,15 @@ jobs:
           if (-not $running) { throw "The installed program did not stay open" }
           "Window: $($running.MainWindowTitle -join '')"
           Get-Content "$env:APPDATA/JX Collector/version.txt", "$env:APPDATA/JX Collector/alarms.json" -ErrorAction Stop
+      # A pretend newer version, to update to. Never published.
+      - run: npx electron-builder --win --x64 --publish never --config.extraMetadata.version=99.0.0 --config.directories.output=out-newer
+      - name: Update from 0.2.0, then by itself
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download programa-v0.2.0 --pattern JX-Collector-Instalador.exe --dir older
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          node test/update.mjs older/JX-Collector-Instalador.exe out/JX-Collector-Instalador.exe out-newer
       - uses: actions/upload-artifact@v4
         with:
           name: instalador
@@ -55,12 +64,12 @@ jobs:
             desktop/out/JX-Collector-Instalador.exe
             ${{ runner.temp }}/*.png
           compression-level: 0
-      - name: Prerelease of a new version
+      - name: Release of a new version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "programa-v" + (Get-Content package.json | ConvertFrom-Json).version
           gh release view $tag 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) { "$tag exists already"; exit 0 }
-          gh release create $tag out/JX-Collector-Instalador.exe --prerelease --target $env:GITHUB_SHA --title "JX Collector para Windows" --notes "Abre el archivo .exe para instalar o actualizar; tus sesiones y ajustes se conservan. Windows avisará que no conoce al editor, porque el programa no está firmado."
+          gh release create $tag out/JX-Collector-Instalador.exe out/JX-Collector-Instalador.exe.blockmap out/latest.yml --latest --target $env:GITHUB_SHA --title "JX Collector para Windows" --notes "Abre el archivo .exe para instalar. Desde la 0.3.0, el programa se actualiza solo y conserva tus sesiones y ajustes. Windows avisará que no conoce al editor, porque el programa no está firmado."
           exit $LASTEXITCODE
